@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡易前端作品</title>
+  <style>
+    :root {
+      --ink: #20251f;
+      --paper: #f7f4ed;
+      --line: #d8d2c4;
+      --green: #2f6b4f;
+      --orange: #e48a45;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background:
+        linear-gradient(rgba(47, 107, 79, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 107, 79, 0.055) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--orange);
+      font-size: 16px;
+    }
+
+    .nav-actions { display: flex; gap: 8px; }
+
+    button {
+      min-height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 0 16px;
+      color: var(--ink);
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .primary {
+      background: var(--ink);
+      color: white;
+    }
+
+    main {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(52px, 8vw, 88px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 24px 0 32px;
+      color: #5d6259;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .panel {
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 12px 12px 0 var(--green);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--ink);
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+      min-height: 128px;
+      padding: 24px 18px;
+    }
+
+    .stat:nth-child(odd) { border-right: 1px solid var(--line); }
+    .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+    }
+
+    .stat span { color: #777a72; font-size: 14px; }
+
+    #message {
+      min-height: 24px;
+      margin-top: 18px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        align-content: start;
+      }
+
+      .panel { max-width: 520px; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      nav { height: 68px; }
+      .nav-actions button:first-child { display: none; }
+      h1 { font-size: 48px; }
+      main { padding: 42px 0; }
+      .panel { box-shadow: 8px 8px 0 var(--green); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="主要導覽">
+      <div class="brand">
+        <span class="brand-mark">前</span>
+        <span>簡易作品</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="aboutButton">關於我</button>
+        <button type="button" class="primary" id="helloButton">打招呼</button>
+      </div>
+    </nav>
+
+    <main>
+      <section>
+        <div class="eyebrow">純前端練習專案 / 2026</div>
+        <h1>打造簡潔的數位體驗。</h1>
+        <p class="lead">這是一個可直接在瀏覽器開啟的響應式頁面。它使用 HTML、CSS 與 JavaScript，不需要安裝套件或設定伺服器。</p>
+        <div class="hero-actions">
+          <button type="button" class="primary" id="startButton">開始探索</button>
+          <button type="button" id="resetButton">重置計數</button>
+        </div>
+        <div id="message" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel" aria-label="作品概覽">
+        <div class="panel-head">
+          <span>作品概覽</span>
+          <span class="status">執行中</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="visitCount">0</strong><span>互動次數</span></div>
+          <div class="stat"><strong>3</strong><span>使用技術</span></div>
+          <div class="stat"><strong>100%</strong><span>純前端</span></div>
+          <div class="stat"><strong id="screenSize">--</strong><span>螢幕尺寸</span></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    let count = 0;
+    const message = document.getElementById("message");
+    const visitCount = document.getElementById("visitCount");
+
+    function interact(text) {
+      count += 1;
+      visitCount.textContent = count;
+      message.textContent = text;
+    }
+
+    document.getElementById("helloButton").addEventListener("click", () => {
+      interact("你好！歡迎瀏覽我的作品。");
+    });
+
+    document.getElementById("aboutButton").addEventListener("click", () => {
+      interact("這是一個簡潔、響應式的純前端示範。");
+    });
+
+    document.getElementById("startButton").addEventListener("click", () => {
+      interact("探索開始，接下來可以繼續擴充功能！");
+    });
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      count = 0;
+      visitCount.textContent = count;
+      message.textContent = "計數已重置。";
+    });
+
+    function updateScreenSize() {
+      document.getElementById("screenSize").textContent = `${window.innerWidth}px`;
+    }
+
+    updateScreenSize();
+    window.addEventListener("resize", updateScreenSize);
+  </script>
+</body>
+</html>
